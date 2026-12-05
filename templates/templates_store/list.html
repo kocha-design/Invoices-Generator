@@ -28,15 +28,19 @@
                 <p style="color: var(--gray-500); font-size: 13px; margin-bottom: 16px;">{{ t.description }}</p>
                 
                 <!-- Kitufe cha Kutumia -->
-                {% if t.tier == 'premium' and not user.profile.is_premium %}
-                    <a href="{% url 'billing:plans' %}" class="btn btn-ghost" style="width: 100%; justify-content: center;">
-                        <i class="fa-solid fa-lock"></i> Upgrade to Unlock
-                    </a>
-                {% else %}
-                    <a href="{% url 'invoices:create' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                        Use Template
-                    </a>
-                {% endif %}
+{% if t.tier == 'premium' and not user.profile.is_premium %}
+    <a href="{% url 'billing:plans' %}" class="btn btn-ghost" style="width: 100%; justify-content: center;">
+        <i class="fa-solid fa-lock"></i> Upgrade to Unlock
+    </a>
+{% elif t.tier == 'premium' and user.profile.is_premium %}
+    <a href="{% url 'invoices:create' %}" class="btn btn-success" style="width: 100%; justify-content: center;">
+        <i class="fa-solid fa-check"></i> Use Premium Template
+    </a>
+{% else %}
+    <a href="{% url 'invoices:create' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        <i class="fa-solid fa-file-invoice"></i> Use Template
+    </a>
+{% endif %}
             </div>
         </div>
         {% endfor %}
