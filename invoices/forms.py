@@ -13,13 +13,12 @@ class ClientForm(forms.ModelForm):
 
 
 class InvoiceForm(forms.ModelForm):
-    # Tunabadilisha template_used kuwa ChoiceField
     TEMPLATE_CHOICES = [
         ('default', 'Classic (Free)'),
         ('premium', 'Premium (Pro)'),
     ]
     template_used = forms.ChoiceField(
-        choices=TEMPLATE_CHOICES, 
+        choices=TEMPLATE_CHOICES,
         widget=forms.Select(attrs={'class': 'form-control'})
     )
 
@@ -38,8 +37,11 @@ class InvoiceForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if user:
             self.fields['client'].queryset = Client.objects.filter(user=user)
-            
-            # Kama mtumiaji si premium, ficha au zuia premium
             if not user.profile.is_premium:
-                # Tunamfanya asiweze kuchagua premium kwa sasa (tutaongeza ujumbe kwenye template)
                 self.fields['template_used'].choices = [('default', 'Classic (Free)')]
+
+
+class InvoiceItemForm(forms.ModelForm):
+    class Meta:
+        model = InvoiceItem
+        fields = ['description', 'quantity', 'unit_price']
