@@ -220,15 +220,6 @@ input[type="number"], input[type="date"], select, textarea {
 .badge-overdue { background: #fee2e2; color: #991b1b; }
 .badge-cancelled { background: var(--gray-200); color: var(--gray-500); }
 
-/* Auth pages */
-.auth-wrapper {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    padding: 20px;
-}
 .auth-card {
     background: #fff;
     border-radius: 16px;

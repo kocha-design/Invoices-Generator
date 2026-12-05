@@ -16,4 +16,7 @@ urlpatterns = [
     path('clients/create/', views.client_create, name='client_create'),
     path('clients/<int:pk>/edit/', views.client_update, name='client_update'),
     path('clients/<int:pk>/delete/', views.client_delete, name='client_delete'),
+    
+    # PDF
+    path('<int:pk>/pdf/', views.invoice_pdf, name='pdf'),
 ]

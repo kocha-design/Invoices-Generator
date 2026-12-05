@@ -5,6 +5,11 @@ from django.contrib import messages
 from django.db import transaction
 from .models import Client, Invoice, InvoiceItem
 from .forms import ClientForm, InvoiceForm, InvoiceItemForm
+from django.http import HttpResponse
+from django.template.loader import render_to_string
+from weasyprint import HTML
+import tempfile
+import os
 
 
 # ---------- CLIENTS ----------
@@ -112,3 +117,22 @@ def invoice_delete(request, pk):
         messages.success(request, "Invoice deleted.")
         return redirect('invoices:list')
     return render(request, 'invoices/invoice_confirm_delete.html', {'invoice': invoice})
+
+@login_required
+def invoice_pdf(request, pk):
+    invoice = get_object_or_404(Invoice, pk=pk, user=request.user)
+    
+    # 1. Pata HTML kwa kutumia template maalum
+    html_string = render_to_string('invoices/pdf_template.html', {'invoice': invoice})
+    
+    # 2. Tengeneza PDF kwa WeasyPrint
+    html = HTML(string=html_string)
+    
+    # 3. Hifadhi PDF kwenye memory (badala ya disk)
+    pdf_file = html.write_pdf()
+    
+    # 4. Rudisha kama Response ya kupakua
+    response = HttpResponse(pdf_file, content_type='application/pdf')
+    response['Content-Disposition'] = f'attachment; filename="Invoice_{invoice.invoice_number}.pdf"'
+    
+    return response
