@@ -1,13 +1,51 @@
-<!-- templates/billing/plans.html -->
 {% extends 'base.html' %}
-{% block title %}Upgrade - InvoicePro{% endblock %}
-{% block page_title %}Upgrade Plan{% endblock %}
+{% block title %}Upgrade Plan - InvoicePro{% endblock %}
+{% block page_title %}Upgrade Your Plan{% endblock %}
 {% block content %}
-<div class="card">
-    <h2 class="card-title">Subscription Plans</h2>
-    <p style="color:var(--gray-500);">Payment integration coming soon.</p>
-    {% if plans %}
-    <ul>{% for p in plans %}<li>{{ p.name }} — {{ p.price }} {{ p.currency }} / {{ p.duration_days }} days</li>{% endfor %}</ul>
-    {% endif %}
+
+<div style="text-align: center; margin-bottom: 40px;">
+    <h2 style="font-size: 32px; font-weight: 800; color: var(--gray-900); margin-bottom: 10px;">Simple, transparent pricing</h2>
+    <p style="color: var(--gray-500); font-size: 16px;">Upgrade to Premium to unlock exclusive templates and remove branding.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto;">
+    
+    <!-- Free Plan -->
+    <div class="card" style="border: 2px solid var(--gray-200); position: relative;">
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">Free</h3>
+        <p style="color: var(--gray-500); font-size: 14px; margin-bottom: 20px;">For individuals just getting started.</p>
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 20px;">TZS 0<span style="font-size: 14px; color: var(--gray-500); font-weight: normal;">/month</span></div>
+        
+        <ul style="list-style: none; padding: 0; margin-bottom: 30px; color: var(--gray-700);">
+            <li style="margin-bottom: 12px;"><i class="fa-solid fa-check" style="color: var(--success); margin-right: 8px;"></i> 5 Invoices per month</li>
+            <li style="margin-bottom: 12px;"><i class="fa-solid fa-check" style="color: var(--success); margin-right: 8px;"></i> Basic Templates</li>
+            <li style="margin-bottom: 12px;"><i class="fa-solid fa-xmark" style="color: var(--danger); margin-right: 8px;"></i> Premium Templates</li>
+            <li style="margin-bottom: 12px;"><i class="fa-solid fa-xmark" style="color: var(--danger); margin-right: 8px;"></i> Remove Branding</li>
+        </ul>
+        
+        <button class="btn btn-ghost" style="width: 100%; justify-content: center;" disabled>Current Plan</button>
+    </div>
+
+    <!-- Premium Plans (Zinazotoka kwenye Database) -->
+    {% for plan in plans %}
+    <div class="card" style="border: 2px solid var(--primary); position: relative; box-shadow: var(--shadow-lg);">
+        <div style="position: absolute; top: -12px; right: 20px; background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">POPULAR</div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">{{ plan.name }}</h3>
+        <p style="color: var(--gray-500); font-size: 14px; margin-bottom: 20px;">For professionals who need more power.</p>
+        <div style="font-size: 36px; font-weight: 800; margin-bottom: 20px;">{{ plan.currency }} {{ plan.price|floatformat:0 }}<span style="font-size: 14px; color: var(--gray-500); font-weight: normal;">/{{ plan.duration_days }} days</span></div>
+        
+        <ul style="list-style: none; padding: 0; margin-bottom: 30px; color: var(--gray-700);">
+            {% for feature in plan.features.splitlines %}
+            <li style="margin-bottom: 12px;"><i class="fa-solid fa-check" style="color: var(--success); margin-right: 8px;"></i> {{ feature }}</li>
+            {% endfor %}
+        </ul>
+        
+        <form method="post" action="{% url 'billing:checkout' plan.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Upgrade Now</button>
+        </form>
+    </div>
+    {% endfor %}
+
 </div>
 {% endblock %}

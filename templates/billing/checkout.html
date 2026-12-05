@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - InvoicePro{% endblock %}
+{% block page_title %}Checkout{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">Complete Your Purchase</h2>
+    <div style="background: var(--gray-50); padding: 20px; border-radius: 8px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Plan:</span>
+            <strong>{{ plan.name }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Duration:</span>
+            <strong>{{ plan.duration_days }} days</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 18px; border-top: 1px solid var(--gray-200); padding-top: 10px; margin-top: 10px;">
+            <span>Total:</span>
+            <strong style="color: var(--primary);">{{ plan.currency }} {{ plan.price|floatformat:2 }}</strong>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Payment Method (Mock)</label>
+            <select class="form-control">
+                <option>M-Pesa (Mock)</option>
+                <option>Tigo Pesa (Mock)</option>
+                <option>Credit Card (Mock)</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Pay {{ plan.currency }} {{ plan.price|floatformat:2 }}
+        </button>
+        <a href="{% url 'billing:plans' %}" class="btn btn-ghost" style="width: 100%; justify-content: center; margin-top: 10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
