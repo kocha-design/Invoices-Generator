@@ -3,17 +3,26 @@
 {% block page_title %}Invoice {{ invoice.invoice_number }}{% endblock %}
 {% block content %}
 <div class="card">
-    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+    <!-- SEHEMU YA JUU: Namba, Status, Tarehe, na Kitufe cha PDF -->
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
         <div>
             <h2 style="margin-bottom:4px;">{{ invoice.invoice_number }}</h2>
             <span class="badge badge-{{ invoice.status }}">{{ invoice.get_status_display }}</span>
         </div>
-        <div style="text-align:right;">
-            <p><strong>Issued:</strong> {{ invoice.issue_date }}</p>
-            <p><strong>Due:</strong> {{ invoice.due_date }}</p>
+        
+        <div style="display:flex; gap:16px; align-items:center;">
+            <div style="text-align:right;">
+                <p><strong>Issued:</strong> {{ invoice.issue_date }}</p>
+                <p><strong>Due:</strong> {{ invoice.due_date }}</p>
+            </div>
+            <!-- KITUFE CHA PDF -->
+            <a href="{% url 'invoices:pdf' invoice.pk %}" class="btn btn-primary" target="_blank">
+                <i class="fa-solid fa-file-pdf"></i> Download PDF
+            </a>
         </div>
     </div>
 
+    <!-- BILL TO / FROM -->
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
         <div>
             <h4 style="color:var(--gray-500); font-size:12px; text-transform:uppercase;">Bill To</h4>
@@ -30,6 +39,7 @@
         </div>
     </div>
 
+    <!-- JEDWALI LA VITU -->
     <table class="table">
         <thead><tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
         <tbody>
@@ -44,6 +54,7 @@
         </tbody>
     </table>
 
+    <!-- JUMLA -->
     <div style="text-align:right; margin-top:20px; font-size:15px;">
         <p>Subtotal: {{ invoice.currency }} {{ invoice.subtotal|floatformat:2 }}</p>
         <p>Tax ({{ invoice.tax_rate }}%): {{ invoice.currency }} {{ invoice.tax_amount|floatformat:2 }}</p>

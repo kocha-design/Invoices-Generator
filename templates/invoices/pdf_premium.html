@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice {{ invoice.invoice_number }}</title>
+    <style>
+        @page { size: A4; margin: 0; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            color: #333;
+            margin: 0; padding: 0;
+        }
+        /* Header ya rangi */
+        .header-bg {
+            background: #1e1b4b; /* Rangi nyeusi/zambarau iliyokolea */
+            color: white;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-bg h1 { margin: 0; font-size: 32px; letter-spacing: 2px; }
+        .header-bg .company-name { font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+        .header-bg .company-info { font-size: 11px; opacity: 0.8; line-height: 1.4; }
+        
+        .content { padding: 40px; }
+        
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .details-col h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 8px;
+            margin-top: 0;
+        }
+        .details-col p { margin: 2px 0; font-size: 13px; }
+
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th {
+            background: #f1f5f9;
+            color: #1e1b4b;
+            text-align: left;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .totals-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .totals {
+            width: 40%;
+        }
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .totals-row.grand-total {
+            border-top: 2px solid #1e1b4b;
+            margin-top: 5px;
+            padding-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e1b4b;
+        }
+        .footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #1e1b4b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg">
+        <div>
+            <h1>INVOICE</h1>
+            <p style="margin: 5px 0 0 0; font-size: 14px; opacity: 0.8;">#{{ invoice.invoice_number }}</p>
+        </div>
+        <div style="text-align: right;">
+            <div class="company-name">{{ invoice.user.profile.company_name|default:invoice.user.username }}</div>
+            <div class="company-info">
+                {{ invoice.user.profile.company_address|default:""|linebreaksbr }}<br>
+                {{ invoice.user.profile.company_email }}<br>
+                {{ invoice.user.profile.company_phone }}
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="details-row">
+            <div class="details-col">
+                <h3>Billed To</h3>
+                <p><strong>{{ invoice.client.name }}</strong></p>
+                <p>{{ invoice.client.address|default:""|linebreaksbr }}</p>
+                <p>{{ invoice.client.email }}</p>
+                <p>{{ invoice.client.phone }}</p>
+            </div>
+            <div class="details-col text-right">
+                <h3>Invoice Details</h3>
+                <p><strong>Issue Date:</strong> {{ invoice.issue_date|date:"M d, Y" }}</p>
+                <p><strong>Due Date:</strong> {{ invoice.due_date|date:"M d, Y" }}</p>
+                <p><strong>Status:</strong> {{ invoice.get_status_display }}</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-right">Unit Price</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in invoice.items.all %}
+                <tr>
+                    <td>{{ item.description }}</td>
+                    <td class="text-center">{{ item.quantity|floatformat:2 }}</td>
+                    <td class="text-right">{{ invoice.currency }} {{ item.unit_price|floatformat:2 }}</td>
+                    <td class="text-right">{{ invoice.currency }} {{ item.line_total|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="totals-container">
+            <div class="totals">
+                <div class="totals-row">
+                    <span>Subtotal:</span>
+                    <span>{{ invoice.currency }} {{ invoice.subtotal|floatformat:2 }}</span>
+                </div>
+                <div class="totals-row">
+                    <span>Tax ({{ invoice.tax_rate }}%):</span>
+                    <span>{{ invoice.currency }} {{ invoice.tax_amount|floatformat:2 }}</span>
+                </div>
+                {% if invoice.discount > 0 %}
+                <div class="totals-row">
+                    <span>Discount:</span>
+                    <span>- {{ invoice.currency }} {{ invoice.discount|floatformat:2 }}</span>
+                </div>
+                {% endif %}
+                <div class="totals-row grand-total">
+                    <span>Total:</span>
+                    <span>{{ invoice.currency }} {{ invoice.total|floatformat:2 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Thank you for your business. Generated securely via InvoicePro.
+    </div>
+</body>
+</html>

@@ -40,6 +40,15 @@
             <strong>Subtotal: <span id="subtotal">0.00</span></strong>
         </div>
     </div>
+<!-- Ndani ya templates/invoices/invoice_form.html, juu ya kitufe cha "Create Invoice" -->
+{% if not user.profile.is_premium %}
+<div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+    <p style="margin: 0; color: #92400e;">
+        <i class="fa-solid fa-crown"></i> <strong>Upgrade to Premium</strong> to unlock exclusive invoice templates and remove branding.
+        <a href="{% url 'billing:plans' %}" style="color: #92400e; font-weight: bold; text-decoration: underline;">View Plans</a>
+    </p>
+</div>
+{% endif %}
 
     <button type="submit" class="btn btn-primary">Create Invoice</button>
     <a href="{% url 'invoices:list' %}" class="btn btn-ghost">Cancel</a>

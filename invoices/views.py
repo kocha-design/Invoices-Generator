@@ -122,17 +122,16 @@ def invoice_delete(request, pk):
 def invoice_pdf(request, pk):
     invoice = get_object_or_404(Invoice, pk=pk, user=request.user)
     
-    # 1. Pata HTML kwa kutumia template maalum
-    html_string = render_to_string('invoices/pdf_template.html', {'invoice': invoice})
+    # Chagua template kulingana na plan ya mtumiaji
+    template_name = 'invoices/pdf_template.html' # Default (Free)
     
-    # 2. Tengeneza PDF kwa WeasyPrint
-    html = HTML(string=html_string)
+    # Kama amechagua premium NA ni premium kikweli
+    if invoice.template_used == 'premium' and request.user.profile.is_premium:
+        template_name = 'invoices/pdf_premium.html'
+        
+    html_string = render_to_string(template_name, {'invoice': invoice})
+    pdf_file = HTML(string=html_string).write_pdf()
     
-    # 3. Hifadhi PDF kwenye memory (badala ya disk)
-    pdf_file = html.write_pdf()
-    
-    # 4. Rudisha kama Response ya kupakua
     response = HttpResponse(pdf_file, content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="Invoice_{invoice.invoice_number}.pdf"'
-    
     return response
