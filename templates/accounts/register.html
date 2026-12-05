@@ -1,0 +1,29 @@
+<!-- templates/accounts/register.html -->
+{% extends 'base.html' %}
+{% block title %}Register - InvoicePro{% endblock %}
+{% block auth_content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Start creating professional invoices today</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="form-error">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                Create Account
+            </button>
+        </form>
+        <div class="auth-footer">
+            Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

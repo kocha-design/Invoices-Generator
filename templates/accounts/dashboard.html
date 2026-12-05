@@ -1,0 +1,67 @@
+<!-- templates/accounts/dashboard.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard - InvoicePro{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+        <div class="stat-label">Total Invoices</div>
+        <div class="stat-value">{{ stats.total_invoices }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#d1fae5;color:#065f46;"><i class="fa-solid fa-check-circle"></i></div>
+        <div class="stat-label">Paid</div>
+        <div class="stat-value">{{ stats.paid_invoices }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#fef3c7;color:#92400e;"><i class="fa-solid fa-pen"></i></div>
+        <div class="stat-label">Drafts</div>
+        <div class="stat-value">{{ stats.draft_invoices }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#e0e7ff;color:#3730a3;"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-label">Clients</div>
+        <div class="stat-value">{{ stats.total_clients }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 class="card-title" style="margin:0;">Recent Invoices</h2>
+        <a href="{% url 'invoices:create' %}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> New Invoice
+        </a>
+    </div>
+    {% if recent_invoices %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Client</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inv in recent_invoices %}
+            <tr>
+                <td><strong>{{ inv.invoice_number }}</strong></td>
+                <td>{{ inv.client.name }}</td>
+                <td><span class="badge badge-{{ inv.status }}">{{ inv.get_status_display }}</span></td>
+                <td>{{ inv.currency }} {{ inv.total|floatformat:2 }}</td>
+                <td>{{ inv.due_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: var(--gray-500); text-align:center; padding: 32px;">
+        No invoices yet. <a href="{% url 'invoices:create' %}" style="color:var(--primary);">Create your first invoice</a>.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}
