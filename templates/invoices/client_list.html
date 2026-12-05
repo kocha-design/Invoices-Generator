@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Clients - InvoicePro{% endblock %}
+{% block page_title %}Clients{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 class="card-title" style="margin:0;">All Clients</h2>
+        <a href="{% url 'invoices:client_create' %}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> New Client
+        </a>
+    </div>
+    {% if clients %}
+    <table class="table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th></th></tr></thead>
+        <tbody>
+            {% for c in clients %}
+            <tr>
+                <td><strong>{{ c.name }}</strong></td>
+                <td>{{ c.email|default:"—" }}</td>
+                <td>{{ c.phone|default:"—" }}</td>
+                <td>
+                    <a href="{% url 'invoices:client_update' c.pk %}" class="btn btn-ghost" style="padding:6px 12px;"><i class="fa-solid fa-pen"></i></a>
+                    <a href="{% url 'invoices:client_delete' c.pk %}" class="btn btn-ghost" style="padding:6px 12px; color:var(--danger);"><i class="fa-solid fa-trash"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align:center; padding:32px; color:var(--gray-500);">
+        No clients yet. <a href="{% url 'invoices:client_create' %}" style="color:var(--primary);">Add one</a>.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

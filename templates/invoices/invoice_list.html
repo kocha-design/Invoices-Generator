@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Invoices - InvoicePro{% endblock %}
+{% block page_title %}Invoices{% endblock %}
+{% block content %}
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 class="card-title" style="margin:0;">All Invoices</h2>
+        <a href="{% url 'invoices:create' %}" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> New Invoice
+        </a>
+    </div>
+    {% if invoices %}
+    <table class="table">
+        <thead>
+            <tr><th>Invoice #</th><th>Client</th><th>Status</th><th>Total</th><th>Due Date</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for inv in invoices %}
+            <tr>
+                <td><strong>{{ inv.invoice_number }}</strong></td>
+                <td>{{ inv.client.name }}</td>
+                <td><span class="badge badge-{{ inv.status }}">{{ inv.get_status_display }}</span></td>
+                <td>{{ inv.currency }} {{ inv.total|floatformat:2 }}</td>
+                <td>{{ inv.due_date }}</td>
+                <td>
+                    <a href="{% url 'invoices:detail' inv.pk %}" class="btn btn-ghost" style="padding:6px 12px;">
+                        <i class="fa-solid fa-eye"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align:center; padding:32px; color:var(--gray-500);">
+        No invoices yet. <a href="{% url 'invoices:create' %}" style="color:var(--primary);">Create one</a>.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

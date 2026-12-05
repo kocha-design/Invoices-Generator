@@ -1,0 +1,13 @@
+<!-- templates/billing/plans.html -->
+{% extends 'base.html' %}
+{% block title %}Upgrade - InvoicePro{% endblock %}
+{% block page_title %}Upgrade Plan{% endblock %}
+{% block content %}
+<div class="card">
+    <h2 class="card-title">Subscription Plans</h2>
+    <p style="color:var(--gray-500);">Payment integration coming soon.</p>
+    {% if plans %}
+    <ul>{% for p in plans %}<li>{{ p.name }} — {{ p.price }} {{ p.currency }} / {{ p.duration_days }} days</li>{% endfor %}</ul>
+    {% endif %}
+</div>
+{% endblock %}

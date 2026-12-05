@@ -1,4 +1,9 @@
-# accounts/urls.py (mfano)
+# templates_store/urls.py
 from django.urls import path
-app_name = 'templates_core'
-urlpatterns = []
+from . import views
+
+app_name = 'templates_store'
+
+urlpatterns = [
+    path('', views.template_list, name='list'),
+]

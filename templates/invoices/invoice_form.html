@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}New Invoice - InvoicePro{% endblock %}
+{% block page_title %}Create Invoice{% endblock %}
+{% block content %}
+<form method="post" id="invoice-form">
+    {% csrf_token %}
+    <div class="card" style="margin-bottom:20px;">
+        <h2 class="card-title">Invoice Details</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="form-error">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+        <h2 class="card-title">Line Items</h2>
+        <table class="table" id="items-table">
+            <thead>
+                <tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody id="items-body">
+                <tr class="item-row">
+                    <td><input type="text" name="description[]" class="form-control" required></td>
+                    <td><input type="number" name="quantity[]" class="form-control qty" value="1" step="0.01" required></td>
+                    <td><input type="number" name="unit_price[]" class="form-control price" value="0" step="0.01" required></td>
+                    <td class="line-total">0.00</td>
+                    <td><button type="button" class="btn btn-ghost remove-row" style="padding:6px 10px;color:var(--danger);"><i class="fa-solid fa-xmark"></i></button></td>
+                </tr>
+            </tbody>
+        </table>
+        <button type="button" class="btn btn-ghost" id="add-row" style="margin-top:12px;">
+            <i class="fa-solid fa-plus"></i> Add Item
+        </button>
+        <div style="text-align:right; margin-top:20px; font-size:16px;">
+            <strong>Subtotal: <span id="subtotal">0.00</span></strong>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Invoice</button>
+    <a href="{% url 'invoices:list' %}" class="btn btn-ghost">Cancel</a>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const body = document.getElementById('items-body');
+    const addBtn = document.getElementById('add-row');
+    const subtotalEl = document.getElementById('subtotal');
+
+    function recalc() {
+        let sub = 0;
+        document.querySelectorAll('.item-row').forEach(row => {
+            const qty = parseFloat(row.querySelector('.qty').value) || 0;
+            const price = parseFloat(row.querySelector('.price').value) || 0;
+            const line = qty * price;
+            row.querySelector('.line-total').textContent = line.toFixed(2);
+            sub += line;
+        });
+        subtotalEl.textContent = sub.toFixed(2);
+    }
+
+    addBtn.addEventListener('click', function () {
+        const row = document.querySelector('.item-row').cloneNode(true);
+        row.querySelectorAll('input').forEach(i => {
+            if (i.classList.contains('qty')) i.value = 1;
+            else if (i.classList.contains('price')) i.value = 0;
+            else i.value = '';
+        });
+        body.appendChild(row);
+        recalc();
+    });
+
+    body.addEventListener('click', function (e) {
+        const btn = e.target.closest('.remove-row');
+        if (btn) {
+            if (document.querySelectorAll('.item-row').length > 1) {
+                btn.closest('.item-row').remove();
+                recalc();
+            }
+        }
+    });
+
+    body.addEventListener('input', recalc);
+    recalc();
+})();
+</script>
+{% endblock %}

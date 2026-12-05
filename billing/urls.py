@@ -1,4 +1,9 @@
-# accounts/urls.py (mfano)
+# billing/urls.py
 from django.urls import path
+from . import views
+
 app_name = 'billing'
-urlpatterns = []
+
+urlpatterns = [
+    path('', views.plans_view, name='plans'),
+]

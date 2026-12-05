@@ -1,0 +1,13 @@
+<!-- templates/templates_store/list.html -->
+{% extends 'base.html' %}
+{% block title %}Templates - InvoicePro{% endblock %}
+{% block page_title %}Templates{% endblock %}
+{% block content %}
+<div class="card">
+    <h2 class="card-title">Invoice Templates</h2>
+    <p style="color:var(--gray-500);">Templates will be available soon. Premium templates coming with the billing system.</p>
+    {% if templates %}
+    <ul>{% for t in templates %}<li>{{ t.name }} — {{ t.get_tier_display }}</li>{% endfor %}</ul>
+    {% endif %}
+</div>
+{% endblock %}

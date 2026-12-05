@@ -1,3 +1,114 @@
-from django.shortcuts import render
+# invoices/views.py
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.db import transaction
+from .models import Client, Invoice, InvoiceItem
+from .forms import ClientForm, InvoiceForm, InvoiceItemForm
 
-# Create your views here.
+
+# ---------- CLIENTS ----------
+
+@login_required
+def client_list(request):
+    clients = Client.objects.filter(user=request.user)
+    return render(request, 'invoices/client_list.html', {'clients': clients})
+
+
+@login_required
+def client_create(request):
+    if request.method == 'POST':
+        form = ClientForm(request.POST)
+        if form.is_valid():
+            client = form.save(commit=False)
+            client.user = request.user
+            client.save()
+            messages.success(request, "Client created successfully.")
+            return redirect('invoices:client_list')
+    else:
+        form = ClientForm()
+    return render(request, 'invoices/client_form.html', {'form': form, 'action': 'Create'})
+
+
+@login_required
+def client_update(request, pk):
+    client = get_object_or_404(Client, pk=pk, user=request.user)
+    if request.method == 'POST':
+        form = ClientForm(request.POST, instance=client)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Client updated successfully.")
+            return redirect('invoices:client_list')
+    else:
+        form = ClientForm(instance=client)
+    return render(request, 'invoices/client_form.html', {'form': form, 'action': 'Update'})
+
+
+@login_required
+def client_delete(request, pk):
+    client = get_object_or_404(Client, pk=pk, user=request.user)
+    if request.method == 'POST':
+        client.delete()
+        messages.success(request, "Client deleted.")
+        return redirect('invoices:client_list')
+    return render(request, 'invoices/client_confirm_delete.html', {'client': client})
+
+
+# ---------- INVOICES ----------
+
+@login_required
+def invoice_list(request):
+    invoices = Invoice.objects.filter(user=request.user).select_related('client')
+    return render(request, 'invoices/invoice_list.html', {'invoices': invoices})
+
+
+@login_required
+def invoice_create(request):
+    if request.method == 'POST':
+        form = InvoiceForm(request.POST, user=request.user)
+        if form.is_valid():
+            with transaction.atomic():
+                invoice = form.save(commit=False)
+                invoice.user = request.user
+                invoice.save()
+
+                # Items zinakuja kama description[], quantity[], unit_price[]
+                descriptions = request.POST.getlist('description[]')
+                quantities = request.POST.getlist('quantity[]')
+                prices = request.POST.getlist('unit_price[]')
+
+                for desc, qty, price in zip(descriptions, quantities, prices):
+                    if desc and qty and price:
+                        InvoiceItem.objects.create(
+                            invoice=invoice,
+                            description=desc,
+                            quantity=qty,
+                            unit_price=price,
+                        )
+
+            messages.success(request, f"Invoice {invoice.invoice_number} created.")
+            return redirect('invoices:detail', pk=invoice.pk)
+    else:
+        form = InvoiceForm(user=request.user)
+
+    return render(request, 'invoices/invoice_form.html', {
+        'form': form,
+        'action': 'Create',
+        'item_form': InvoiceItemForm(),
+    })
+
+
+@login_required
+def invoice_detail(request, pk):
+    invoice = get_object_or_404(Invoice, pk=pk, user=request.user)
+    return render(request, 'invoices/invoice_detail.html', {'invoice': invoice})
+
+
+@login_required
+def invoice_delete(request, pk):
+    invoice = get_object_or_404(Invoice, pk=pk, user=request.user)
+    if request.method == 'POST':
+        invoice.delete()
+        messages.success(request, "Invoice deleted.")
+        return redirect('invoices:list')
+    return render(request, 'invoices/invoice_confirm_delete.html', {'invoice': invoice})
