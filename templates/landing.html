@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoicePro - Modern Invoicing for Freelancers & Businesses</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-light: #f9fafb;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #fff; color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; background: rgba(255, 255, 255, 0.95);
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            border-bottom: 1px solid #e5e7eb; backdrop-filter: blur(10px);
+        }
+        .brand { font-size: 24px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .brand i { color: var(--primary); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* Buttons */
+        .btn {
+            padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 15px;
+            cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--primary); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); }
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid #d1d5db; }
+        .btn-outline:hover { border-color: var(--text-main); }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 5% 100px; text-align: center;
+            background: radial-gradient(circle at 50% -20%, #eef2ff 0%, #fff 50%);
+        }
+        .badge-hero {
+            display: inline-block; padding: 6px 16px; background: #e0e7ff; color: var(--primary-dark);
+            border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: 64px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px;
+            max-width: 900px; margin: 0 auto 24px; color: var(--text-main);
+        }
+        .hero p {
+            font-size: 20px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px;
+        }
+        .hero-buttons { display: flex; justify-content: center; gap: 16px; }
+
+        /* Dashboard Mockup */
+        .mockup-container {
+            margin-top: 60px; padding: 0 5%; position: relative;
+        }
+        .mockup {
+            max-width: 1000px; margin: 0 auto; border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e5e7eb; background: #fff; overflow: hidden;
+        }
+        .mockup-header { background: #f3f4f6; padding: 12px 16px; display: flex; gap: 6px; border-bottom: 1px solid #e5e7eb; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-r { background: #ef4444; } .dot-y { background: #f59e0b; } .dot-g { background: #10b981; }
+        .mockup-body { padding: 40px; background: #f9fafb; height: 400px; display: flex; align-items: center; justify-content: center; color: #9ca3af; font-weight: 500; }
+
+        /* Features */
+        .features { padding: 100px 5%; background: var(--bg-light); }
+        .section-title { text-align: center; font-size: 36px; font-weight: 800; margin-bottom: 60px; }
+        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .feature-card { background: #fff; padding: 32px; border-radius: 16px; border: 1px solid #e5e7eb; }
+        .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: #e0e7ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-muted); font-size: 15px; }
+
+        /* Footer */
+        footer { padding: 40px 5%; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 14px; }
+        .footer-links a { color: var(--text-muted); margin-left: 20px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fa-solid fa-file-invoice-dollar"></i> InvoicePro
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="/billing/">Pricing</a>
+            <a href="https://github.com/YOUR_USERNAME/invoice_saas" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline">Log in</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary">Get Started Free</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="badge-hero">
+            <i class="fa-solid fa-code-branch"></i> 100% Open Source & Free
+        </div>
+        <h1>Create professional invoices in seconds.</h1>
+        <p>The modern invoicing platform for freelancers and businesses. Manage clients, generate PDFs, and get paid faster.</p>
+        
+        <div class="hero-buttons">
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;">
+                Start for Free <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="https://github.com/YOUR_USERNAME/invoice_saas" target="_blank" class="btn btn-outline" style="padding: 16px 32px; font-size: 18px;">
+                <i class="fa-brands fa-github"></i> Star on GitHub
+            </a>
+        </div>
+
+        <!-- Mockup -->
+        <div class="mockup-container">
+            <div class="mockup">
+                <div class="mockup-header">
+                    <div class="dot dot-r"></div>
+                    <div class="dot dot-y"></div>
+                    <div class="dot dot-g"></div>
+                </div>
+                <div class="mockup-body">
+                    <span>[ Dashboard Screenshot Placeholder - You can add your dashboard image here later ]</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Everything you need to manage your billing.</h2>
+        
+        <div class="grid-features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                <h3>Instant PDF Generation</h3>
+                <p>Download beautiful, print-ready A4 invoices with a single click using our integration with WeasyPrint.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Client Management</h3>
+                <p>Save your clients' details once and easily attach them to any invoice without retyping.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-crown"></i></div>
+                <h3>Premium Templates</h3>
+                <p>Upgrade to unlock exclusive, modern invoice designs that make your business stand out.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <h3>Real-time Dashboard</h3>
+                <p>Keep track of your paid invoices, drafts, and monthly usage limits at a glance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <strong>InvoicePro</strong> &copy; 2026. Open Source under MIT License.
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/YOUR_USERNAME/invoice_saas" target="_blank">GitHub</a>
+            <a href="{% url 'accounts:login' %}">Login</a>
+            <a href="{% url 'accounts:register' %}">Register</a>
+        </div>
+    </footer>
+
+</body>
+</html>
