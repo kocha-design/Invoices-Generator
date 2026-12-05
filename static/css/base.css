@@ -241,3 +241,196 @@ input[type="number"], input[type="date"], select, textarea {
 .auth-subtitle { text-align: center; color: var(--gray-500); margin-bottom: 24px; }
 .auth-footer { text-align: center; margin-top: 20px; color: var(--gray-500); font-size: 13px; }
 .auth-footer a { color: var(--primary); font-weight: 600; }
+
+/* =========================================
+   AUTH PAGES (Login & Register) - REDESIGN
+   ========================================= */
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    background: #f8fafc; /* background nyepesi */
+}
+
+/* Upande wa kushoto (Branding / Marketing) */
+.auth-side {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mapambo ya miduara nyuma */
+.auth-side::before,
+.auth-side::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+.auth-side::before { width: 300px; height: 300px; top: -100px; left: -100px; }
+.auth-side::after { width: 400px; height: 400px; bottom: -150px; right: -100px; }
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-hero-text {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 400px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-features {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+.auth-feature-item i {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* Upande wa kulia (Fomu) */
+.auth-form-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #fff;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    /* Tumeondoa box-shadow na background ya zamani kwa sababu sasa iko kwenye upande wake */
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.auth-card h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.auth-subtitle {
+    color: var(--gray-500);
+    margin-bottom: 32px;
+    text-align: left;
+    font-size: 15px;
+}
+
+/* Maboresho ya Fomu */
+.auth-card .form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.auth-card .form-group label {
+    font-size: 13px;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.auth-card .form-control {
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    font-size: 15px;
+    transition: all 0.2s;
+}
+
+.auth-card .form-control:focus {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* Kitufe kikubwa kwenye upande wa fomu */
+.auth-card .btn-primary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--gray-500);
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+.auth-footer a:hover { text-decoration: underline; }
+
+/* Responsive (kwa simu): ficha upande wa kushoto */
+@media (max-width: 900px) {
+    .auth-side {
+        display: none;
+    }
+    .auth-form-container {
+        padding: 20px;
+    }
+    .auth-wrapper {
+        background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+    }
+    .auth-form-container {
+        background: transparent;
+    }
+    .auth-card {
+        background: #fff;
+        padding: 32px 24px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+    }
+}

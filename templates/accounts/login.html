@@ -1,29 +1,55 @@
-<!-- templates/accounts/login.html -->
 {% extends 'base.html' %}
 {% block title %}Login - InvoicePro{% endblock %}
 {% block auth_content %}
 <div class="auth-wrapper">
-    <div class="auth-card">
-        <h2>Welcome Back</h2>
-        <p class="auth-subtitle">Login to your InvoicePro account</p>
-        <form method="post">
-            {% csrf_token %}
-            {% for field in form %}
-            <div class="form-group">
-                <label>{{ field.label }}</label>
-                {{ field }}
-                {% if field.errors %}
-                    <div class="form-error">{{ field.errors.0 }}</div>
-                {% endif %}
+    
+    <!-- Upande wa kushoto: Maelezo -->
+    <div class="auth-side">
+        <div class="auth-brand">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>InvoicePro</span>
+        </div>
+        <h1 class="auth-hero-title">Welcome back to your workspace.</h1>
+        <p class="auth-hero-text">Log in to manage your invoices, track payments, and grow your business with our premium tools.</p>
+        
+        <div class="auth-features">
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-shield-halved"></i> Secure Authentication
             </div>
-            {% endfor %}
-            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
-                Login
-            </button>
-        </form>
-        <div class="auth-footer">
-            Don't have an account? <a href="{% url 'accounts:register' %}">Register</a>
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-bolt"></i> Fast & Reliable
+            </div>
         </div>
     </div>
+
+    <!-- Upande wa kulia: Fomu -->
+    <div class="auth-form-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Login to your InvoicePro account</p>
+            
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-primary">
+                    Login <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <a href="{% url 'accounts:register' %}">Register</a>
+            </div>
+        </div>
+    </div>
+    
 </div>
 {% endblock %}

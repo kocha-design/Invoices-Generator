@@ -18,26 +18,32 @@
                 <i class="fa-solid fa-file-invoice-dollar"></i>
                 <span>InvoicePro</span>
             </div>
-            <nav class="nav">
-                <a href="{% url 'accounts:dashboard' %}" class="nav-link">
-                    <i class="fa-solid fa-gauge"></i> Dashboard
-                </a>
-                <a href="{% url 'invoices:list' %}" class="nav-link">
-                    <i class="fa-solid fa-file-invoice"></i> Invoices
-                </a>
-                <a href="{% url 'invoices:client_list' %}" class="nav-link">
-                    <i class="fa-solid fa-users"></i> Clients
-                </a>
-                <a href="{% url 'templates_store:list' %}" class="nav-link">
-                    <i class="fa-solid fa-layer-group"></i> Templates
-                </a>
-                <a href="{% url 'billing:plans' %}" class="nav-link">
-                    <i class="fa-solid fa-crown"></i> Upgrade
-                </a>
-                <a href="{% url 'accounts:profile' %}" class="nav-link">
-                    <i class="fa-solid fa-gear"></i> Settings
-                </a>
-            </nav>
+<nav class="nav">
+    <a href="{% url 'accounts:dashboard' %}"
+       class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-gauge"></i> Dashboard
+    </a>
+    <a href="{% url 'invoices:list' %}"
+       class="nav-link {% if request.resolver_match.app_name == 'invoices' and request.resolver_match.url_name == 'list' %}active{% endif %}">
+        <i class="fa-solid fa-file-invoice"></i> Invoices
+    </a>
+    <a href="{% url 'invoices:client_list' %}"
+       class="nav-link {% if request.resolver_match.url_name == 'client_list' or request.resolver_match.url_name == 'client_create' or request.resolver_match.url_name == 'client_update' %}active{% endif %}">
+        <i class="fa-solid fa-users"></i> Clients
+    </a>
+    <a href="{% url 'templates_store:list' %}"
+       class="nav-link {% if request.resolver_match.app_name == 'templates_store' %}active{% endif %}">
+        <i class="fa-solid fa-layer-group"></i> Templates
+    </a>
+    <a href="{% url 'billing:plans' %}"
+       class="nav-link {% if request.resolver_match.app_name == 'billing' %}active{% endif %}">
+        <i class="fa-solid fa-crown"></i> Upgrade
+    </a>
+    <a href="{% url 'accounts:profile' %}"
+       class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+</nav>
             <div class="sidebar-footer">
                 <span class="plan-badge plan-{{ user.profile.plan }}">
                     {{ user.profile.get_plan_display }}

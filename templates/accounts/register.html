@@ -1,29 +1,63 @@
-<!-- templates/accounts/register.html -->
 {% extends 'base.html' %}
 {% block title %}Register - InvoicePro{% endblock %}
 {% block auth_content %}
 <div class="auth-wrapper">
-    <div class="auth-card">
-        <h2>Create Account</h2>
-        <p class="auth-subtitle">Start creating professional invoices today</p>
-        <form method="post">
-            {% csrf_token %}
-            {% for field in form %}
-            <div class="form-group">
-                <label>{{ field.label }}</label>
-                {{ field }}
-                {% if field.errors %}
-                    <div class="form-error">{{ field.errors.0 }}</div>
-                {% endif %}
+    
+    <!-- Upande wa kushoto: Maelezo ya Mfumo -->
+    <div class="auth-side">
+        <div class="auth-brand">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>InvoicePro</span>
+        </div>
+        <h1 class="auth-hero-title">Create professional invoices in seconds.</h1>
+        <p class="auth-hero-text">Join thousands of freelancers and businesses who trust InvoicePro to manage their billing and get paid faster.</p>
+        
+        <div class="auth-features">
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-check"></i> Premium Invoice Templates
             </div>
-            {% endfor %}
-            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
-                Create Account
-            </button>
-        </form>
-        <div class="auth-footer">
-            Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-check"></i> Instant PDF Generation
+            </div>
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-check"></i> Client Management System
+            </div>
+            <div class="auth-feature-item">
+                <i class="fa-solid fa-check"></i> Secure & Reliable
+            </div>
         </div>
     </div>
+
+    <!-- Upande wa kulia: Fomu -->
+    <div class="auth-form-container">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Start creating professional invoices today</p>
+            
+            <form method="post">
+                {% csrf_token %}
+                
+                <!-- Tunaweka form fields hapa kwa mpangilio mzuri -->
+                {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-primary">
+                    Create Account <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
+            </div>
+        </div>
+    </div>
+    
 </div>
 {% endblock %}
