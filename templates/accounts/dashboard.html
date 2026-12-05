@@ -11,26 +11,30 @@
         <div class="stat-label">Total Invoices</div>
         <div class="stat-value">{{ stats.total_invoices }}</div>
     </div>
+    
     <div class="stat-card">
         <div class="stat-icon" style="background:#d1fae5;color:#065f46;"><i class="fa-solid fa-check-circle"></i></div>
         <div class="stat-label">Paid</div>
         <div class="stat-value">{{ stats.paid_invoices }}</div>
     </div>
+    
     <div class="stat-card">
         <div class="stat-icon" style="background:#fef3c7;color:#92400e;"><i class="fa-solid fa-pen"></i></div>
         <div class="stat-label">Drafts</div>
         <div class="stat-value">{{ stats.draft_invoices }}</div>
     </div>
+    
     <div class="stat-card">
         <div class="stat-icon" style="background:#e0e7ff;color:#3730a3;"><i class="fa-solid fa-users"></i></div>
         <div class="stat-label">Clients</div>
         <div class="stat-value">{{ stats.total_clients }}</div>
-        <!-- Ndani ya templates/accounts/dashboard.html, ndani ya div ya stats-grid -->
-<div class="stat-card">
-    <div class="stat-icon" style="background:#fef3c7;color:#92400e;"><i class="fa-solid fa-battery-half"></i></div>
-    <div class="stat-label">Invoices Left (This Month)</div>
-    <div class="stat-value">{{ stats.remaining_invoices }}</div>
-</div>
+    </div>
+
+    <!-- KADI MPYA YA INVOICES LEFT -->
+    <div class="stat-card">
+        <div class="stat-icon" style="background:#fef3c7;color:#92400e;"><i class="fa-solid fa-battery-half"></i></div>
+        <div class="stat-label">Invoices Left (This Month)</div>
+        <div class="stat-value">{{ stats.remaining_invoices }}</div>
     </div>
 </div>
 

@@ -6,10 +6,23 @@ from django.utils import timezone
 from datetime import timedelta
 from .models import SubscriptionPlan, Payment
 
+
 @login_required
 def plans_view(request):
     plans = SubscriptionPlan.objects.filter(is_active=True)
-    return render(request, 'billing/plans.html', {'plans': plans})
+    
+    # Angalia kama mtumiaji ana premium inayofanya kazi
+    profile = request.user.profile
+    is_active_premium = profile.is_premium
+    current_plan_name = profile.get_plan_display() if is_active_premium else "Free"
+    expiry_date = profile.plan_expires_at if is_active_premium else None
+
+    return render(request, 'billing/plans.html', {
+        'plans': plans,
+        'is_active_premium': is_active_premium,
+        'current_plan_name': current_plan_name,
+        'expiry_date': expiry_date,
+    })
 
 
 @login_required
@@ -17,19 +30,18 @@ def checkout_view(request, plan_id):
     plan = get_object_or_404(SubscriptionPlan, id=plan_id, is_active=True)
     
     if request.method == 'POST':
-        # Hapa ndipo tungeunganisha Flutterwave/Stripe. Kwa sasa tunafanya Mock Payment.
-        # Tunatengeneza Payment record mpya
+        # Mock Payment (tutaunganisha Flutterwave/Stripe baadaye)
         payment = Payment.objects.create(
             user=request.user,
             plan=plan,
             amount=plan.price,
             currency=plan.currency,
-            status='completed', # Tunaiweka completed moja kwa moja kwa ajili ya majaribio
+            status='completed',
             provider='Mock',
             paid_at=timezone.now()
         )
         
-        # Tunasasisha Profile ya mtumiaji
+        # Sasisha Profile ya mtumiaji
         profile = request.user.profile
         profile.plan = 'monthly' if plan.duration_days <= 30 else 'yearly'
         profile.plan_expires_at = timezone.now() + timedelta(days=plan.duration_days)
