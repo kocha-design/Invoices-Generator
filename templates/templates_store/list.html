@@ -1,13 +1,45 @@
-<!-- templates/templates_store/list.html -->
 {% extends 'base.html' %}
 {% block title %}Templates - InvoicePro{% endblock %}
-{% block page_title %}Templates{% endblock %}
+{% block page_title %}Invoice Templates{% endblock %}
 {% block content %}
 <div class="card">
-    <h2 class="card-title">Invoice Templates</h2>
-    <p style="color:var(--gray-500);">Templates will be available soon. Premium templates coming with the billing system.</p>
-    {% if templates %}
-    <ul>{% for t in templates %}<li>{{ t.name }} — {{ t.get_tier_display }}</li>{% endfor %}</ul>
-    {% endif %}
+    <h2 class="card-title">Available Templates</h2>
+    <p style="color:var(--gray-500); margin-bottom: 24px;">Choose a template to use when generating your PDF invoices.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        {% for t in templates %}
+        <div style="border: 1px solid var(--gray-200); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+            
+            <!-- Sehemu ya Picha (Mock Preview) -->
+            <div style="height: 160px; background: {% if t.tier == 'premium' %}#1e1b4b{% else %}#f8fafc{% endif %}; display: flex; align-items: center; justify-content: center; color: {% if t.tier == 'premium' %}#fff{% else %}#6366f1{% endif %};">
+                <i class="fa-solid fa-file-invoice" style="font-size: 48px; opacity: 0.5;"></i>
+            </div>
+            
+            <!-- Maelezo -->
+            <div style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3 style="margin: 0; font-size: 18px;">{{ t.name }}</h3>
+                    {% if t.tier == 'premium' %}
+                    <span class="badge" style="background: #fef3c7; color: #92400e;"><i class="fa-solid fa-crown"></i> Pro</span>
+                    {% else %}
+                    <span class="badge" style="background: #d1fae5; color: #065f46;">Free</span>
+                    {% endif %}
+                </div>
+                <p style="color: var(--gray-500); font-size: 13px; margin-bottom: 16px;">{{ t.description }}</p>
+                
+                <!-- Kitufe cha Kutumia -->
+                {% if t.tier == 'premium' and not user.profile.is_premium %}
+                    <a href="{% url 'billing:plans' %}" class="btn btn-ghost" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-lock"></i> Upgrade to Unlock
+                    </a>
+                {% else %}
+                    <a href="{% url 'invoices:create' %}" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Use Template
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}

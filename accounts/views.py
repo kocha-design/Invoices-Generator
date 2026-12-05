@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
 from .forms import RegisterForm, ProfileForm
+from django.utils import timezone
 
 
 def register_view(request):
@@ -53,6 +54,10 @@ def dashboard_view(request):
 
     invoices = Invoice.objects.filter(user=request.user)
     clients_count = Client.objects.filter(user=request.user).count()
+    now = timezone.now()
+    start_of_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    invoices_this_month = invoices.filter(created_at__gte=start_of_month).count()
+    remaining_invoices = 5 - invoices_this_month if not request.user.profile.is_premium else "Unlimited"
 
     stats = {
         'total_invoices': invoices.count(),

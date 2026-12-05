@@ -25,6 +25,12 @@
         <div class="stat-icon" style="background:#e0e7ff;color:#3730a3;"><i class="fa-solid fa-users"></i></div>
         <div class="stat-label">Clients</div>
         <div class="stat-value">{{ stats.total_clients }}</div>
+        <!-- Ndani ya templates/accounts/dashboard.html, ndani ya div ya stats-grid -->
+<div class="stat-card">
+    <div class="stat-icon" style="background:#fef3c7;color:#92400e;"><i class="fa-solid fa-battery-half"></i></div>
+    <div class="stat-label">Invoices Left (This Month)</div>
+    <div class="stat-value">{{ stats.remaining_invoices }}</div>
+</div>
     </div>
 </div>
 

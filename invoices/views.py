@@ -10,7 +10,8 @@ from django.template.loader import render_to_string
 from weasyprint import HTML
 import tempfile
 import os
-
+from django.utils import timezone
+from django.contrib import messages
 
 # ---------- CLIENTS ----------
 
@@ -69,6 +70,21 @@ def invoice_list(request):
 
 @login_required
 def invoice_create(request):
+    # 1. ANGALIA KIKOMO (LIMIT)
+    if not request.user.profile.is_premium:
+        # Hesabu invoices zilizoundwa mwezi huu
+        now = timezone.now()
+        start_of_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        invoices_this_month = Invoice.objects.filter(
+            user=request.user,
+            created_at__gte=start_of_month
+        ).count()
+        
+        if invoices_this_month >= 5:
+            messages.error(request, "Limit reached! Free plan allows only 5 invoices per month. Please upgrade to Premium.")
+            return redirect('billing:plans')
+
+    # 2. KAMA HANA KIKOMO AU NI PREMIUM, ENDELEA KAMA KAWAIDA
     if request.method == 'POST':
         form = InvoiceForm(request.POST, user=request.user)
         if form.is_valid():
@@ -77,7 +93,6 @@ def invoice_create(request):
                 invoice.user = request.user
                 invoice.save()
 
-                # Items zinakuja kama description[], quantity[], unit_price[]
                 descriptions = request.POST.getlist('description[]')
                 quantities = request.POST.getlist('quantity[]')
                 prices = request.POST.getlist('unit_price[]')
@@ -101,7 +116,6 @@ def invoice_create(request):
         'action': 'Create',
         'item_form': InvoiceItemForm(),
     })
-
 
 @login_required
 def invoice_detail(request, pk):
